@@ -120,6 +120,64 @@ footer{padding:40px 0;text-align:center;color:var(--text-muted);font-size:.9rem}
 <section id="support"><div class="container">
 <h2 class="section-title">Поддержка и контакты</h2><p class="section-subtitle">Ждём вас по адресу: г. Воркута, ул. Дончука, д. 8</p>
 <div class="support-grid">
+<div class="support-card"><h3>💬 Поддержка в Telegram</h3><p>Быстрые ответы администратора и запись без звонков: <strong>@gymbrazzz</strong></p><a href="#" onclick="openTg();return false" class="btn btn-tg" style="width:100%">Открыть @gymbrazzz</a></div>
+<div class="support-card"><h3>📞 Поддержка по телефону</h3><p>Консультации по подбору группы и расписанию с 10:00 до 21:00</p><a href="tel:+79129647810" class="btn" style="width:100%">+7 (912) 964-78-10</a></div>
+<div class="support-card"><h3>✉️ Почта для заявок</h3><p>Для официальных заявок на турниры и вопросов: <strong>savelio079@gmail.com</strong></p><a href="mailto:savelio079@gmail.com" class="btn btn-outline" style="width:100%">Написать на почту</a></div>
+</div>
+<div class="map-box"><h3>📍 Как нас найти: г. Воркута, ул. Дончука, д. 8</h3><iframe id="vorkuta-map" class="map-frame"></iframe><div style="text-align:center;margin-top:12px"><a href="#" onclick="openYandexMap();return false" class="btn btn-outline">Открыть маршрут в Яндекс Картах</a></div></div>
+<div class="signup-box" id="signup"><h2 class="section-title" style="text-align:center">Запись в клуб или на турнир</h2><p class="section-subtitle" style="text-align:center">Заявка автоматически отправится администратору клуба на почту</p>
+<form id="club-form">
+<div class="form-group"><label for="name">Имя и фамилия участника</label><input type="text" id="name" name="name" placeholder="Например: Алексей Иванов" required></div>
+<div class="form-group"><label for="phone">Ваш телефон или Telegram</label><input type="text" id="phone" name="phone" placeholder="+7 (999) 000-00-00 или @username" required></div>
+<div class="form-group"><label for="target">Куда хотите записаться?</label><select id="target" name="target"><option value="Пробное занятие">Бесплатное пробное занятие</option><option value="Группа: Первые шаги (Пн, Ср 16:00)">Группа: Первые шаги (Пн, Ср 16:00)</option><option value="Группа: Тактика и эндшпиль (Вт, Чт 17:30)">Группа: Тактика и эндшпиль (Вт, Чт 17:30)</option><option value="Группа: Дебютная лаборатория (Пн, Пт 18:30)">Группа: Дебютная лаборатория (Пн, Пт 18:30)</option><option value="Группа: Взрослая вечерняя группа">Группа: Взрослая вечерняя группа</option><option value="Турнир: Зимний Кубок по блицу (20 дек)">Турнир: Зимний Кубок по блицу (20 дек)</option><option value="Турнир: Новогодний рапид (27 дек)">Турнир: Новогодний рапид (27 дек)</option><option value="Турнир: Рождественский турнир (5 янв)">Турнир: Рождественский турнир (5 янв)</option></select></div>
+<button type="submit" id="submit-btn" class="btn" style="width:100%;font-size:1.05rem;margin-bottom:10px">Отправить заявку</button>
+<a href="#" onclick="openTg();return false" class="btn btn-tg" style="width:100%">Или написать сразу в Telegram (@gymbrazzz)</a>
+<div class="status-msg status-ok" id="status-ok">✅ Заявка автоматически отправлена на почту клуба!</div>
+<div class="status-msg status-err" id="status-err">⚠️ Ошибка отправки. Напишите нам в Telegram @gymbrazzz или позвоните.</div>
+</form></div></div></section>
+<footer><div class="container">
+<div class="footer-links"><a href="#" onclick="openTg();return false">Telegram: @gymbrazzz</a><a href="tel:+79129647810">Тел: +7 (912) 964-78-10</a><a href="mailto:savelio079@gmail.com">Почта: savelio079@gmail.com</a></div>
+<p>© 2026 Шахматный клуб «Белая Ладья». Все права защищены.</p>
+<p style="margin-top:8px">Адрес клуба: г. Воркута, ул. Дончука, д. 8 | Ежедневно с 10:00 до 21:00</p>
+</div></footer>
+<script>
+const tgUrl='https://'+'t.me/gymbrazzz';
+const formUrl='https://'+'formsubmit.co/ajax/savelio079@gmail.com';
+const osmUrl='https://'+'www.openstreetmap.org/export/embed.html?bbox=64.0415%2C67.4935%2C64.0515%2C67.4985&layer=mapnik&marker=67.4960%2C64.0465';
+const ymUrl='https://'+'yandex.ru/maps/?text=Воркута%2C%20улица%20Дончука%2C%208';
+document.getElementById('vorkuta-map').src=osmUrl;
+function openTg(){window.open(tgUrl,'_blank')}
+function openYandexMap(){window.open(ymUrl,'_blank')}
+const targetDate=new Date('2026-12-20T12:00:00').getTime();
+function updateTimer(){const d=targetDate-Date.now();if(d<=0){document.getElementById('countdown').innerHTML='<strong>Турнир уже идёт!</strong>';return}document.getElementById('t-days').textContent=String(Math.floor(d/864e5)).padStart(2,'0');document.getElementById('t-hours').textContent=String(Math.floor((d%864e5)/36e5)).padStart(2,'0');document.getElementById('t-mins').textContent=String(Math.floor((d%36e5)/6e4)).padStart(2,'0');document.getElementById('t-secs').textContent=String(Math.floor((d%6e4)/1e3)).padStart(2,'0')}
+setInterval(updateTimer,1000);updateTimer();
+const filterBtns=document.querySelectorAll('.filter-btn'),cards=document.querySelectorAll('.schedule-grid .card');
+filterBtns.forEach(b=>b.addEventListener('click',()=>{filterBtns.forEach(x=>x.classList.remove('active'));b.classList.add('active');const f=b.dataset.filter;cards.forEach(c=>c.style.display=(f==='all'||c.dataset.level===f)?'block':'none')}));
+function selectGroup(v){document.getElementById('target').value=v;document.getElementById('signup').scrollIntoView({behavior:'smooth'})}
+document.getElementById('club-form').addEventListener('submit',async function(e){
+e.preventDefault();
+const btn=document.getElementById('submit-btn'),ok=document.getElementById('status-ok'),err=document.getElementById('status-err');
+const name=document.getElementById('name').value,phone=document.getElementById('phone').value,target=document.getElementById('target').value;
+btn.disabled=true;btn.textContent='Отправляем...';ok.style.display='none';err.style.display='none';
+try{
+const res=await fetch(formUrl,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({_subject:`Новая заявка в шахматный клуб: ${target}`,Имя:name,Контакты:phone,Направление:target})});
+if(!res.ok)throw new Error();
+const c=document.querySelector(`.tournament-item[data-tournament="${target}"]`);
+if(c){const t=c.querySelector('.taken'),tot=+c.querySelector('.total').textContent;let n=+t.textContent;if(n<tot){n++;t.textContent=n;c.querySelector('.slots-fill').style.width=Math.round(n/tot*100)+'%'}}
+ok.style.display='block';this.reset();setTimeout(()=>ok.style.display='none',7000);
+}catch(x){err.style.display='block'}finally{btn.disabled=false;btn.textContent='Отправить заявку'}
+});
+const initPos={'0-6':{type:'♚',color:'black'},'1-5':{type:'♟',color:'black'},'1-6':{type:'♟',color:'black'},'1-7':{type:'♟',color:'black'},'7-3':{type:'♖',color:'white'},'7-6':{type:'♔',color:'white'}};
+let boardState=JSON.parse(JSON.stringify(initPos)),sel=null,solved=false;
+function renderBoard(){const b=document.getElementById('chess-board');b.innerHTML='';for(let r=0;r<8;r++)for(let c=0;c<8;c++){const k=`${r}-${c}`,sq=document.createElement('div');sq.className='square '+((r+c)%2===0?'light':'dark')+(sel===k?' selected':'');sq.dataset.cell=k;if(boardState[k]){sq.textContent=boardState[k].type;sq.classList.add(boardState[k].color==='white'?'piece-white':'piece-black')}sq.addEventListener('click',()=>clickSq(r,c));b.appendChild(sq)}}
+function clickSq(r,c){if(solved)return;const k=`${r}-${c}`,st=document.getElementById('puzzle-status');if(!sel){if(boardState[k]&&boardState[k].color==='white'){sel=k;st.textContent='Фигура выбрана. Нажмите на клетку, куда хотите пойти.';st.style.color='var(--text-main)';renderBoard()}return}if(sel===k){sel=null;st.textContent='Выбор отменён. Сделайте ход.';renderBoard();return}if(boardState[k]&&boardState[k].color==='white'){sel=k;renderBoard();return}if(sel==='7-3'&&k==='0-3'){boardState['0-3']=boardState['7-3'];delete boardState['7-3'];sel=null;solved=true;st.textContent='🎉 Браво! Лd8# — линейный мат по 8-й горизонтали!';st.style.color='var(--success)';renderBoard()}else{sel=null;st.textContent='❌ Неточный ход — чёрный король ускользает. Попробуйте ещё раз!';st.style.color='var(--danger)';renderBoard()}}
+function showHint(){if(solved)return;const st=document.getElementById('puzzle-status');st.textContent='💡 Подсказка: Обратите внимание на слабость 8-й горизонтали у чёрных.';st.style.color='var(--accent)';const sq=document.querySelector('[data-cell="7-3"]');if(sq)sq.classList.add('hint')}
+function resetPuzzle(){boardState=JSON.parse(JSON.stringify(initPos));sel=null;solved=false;const st=document.getElementById('puzzle-status');st.textContent='Ожидание вашего хода...';st.style.color='var(--text-main)';renderBoard()}
+renderBoard();
+</script>
+</body>
+</html>
+
 <div class="support-card"><h3>💬 Поддержка в Telegram</h3><p>Быстрые ответы администратора и запись без звонков: <strong>@gymbrazzz</strong></p><a href="https://t.me" target="_blank" class="btn btn-tg" style="width:100%">Открыть @gymbrazzz</a></div>
 <div class="support-card"><h3>📞 Поддержка по телефону</h3><p>Консультации по подбору группы и расписанию с 10:00 до 21:00</p><a href="tel:+79129647810" class="btn" style="width:100%">+7 (912) 964-78-10</a></div>
 <div class="support-card"><h3>✉️ Почта для заявок</h3><p>Для официальных заявок на турниры и вопросов: <strong>savelio079@gmail.com</strong></p><a href="mailto:savelio079@gmail.com" class="btn btn-outline" style="width:100%">Написать на почту</a></div>
