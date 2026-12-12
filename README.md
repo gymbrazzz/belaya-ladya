@@ -1,2 +1,2 @@
-# belay-ladia
-kdoakdkapw
+# belaya-ladya
+chess club "Белая Ладья"
