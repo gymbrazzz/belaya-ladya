@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Шахматный клуб «Белая Ладья»</title>
+<style>
+:root{--bg-dark:#0f172a;--bg-card:#1e293b;--accent:#f59e0b;--accent-hover:#d97706;--text-main:#f8fafc;--text-muted:#94a3b8;--border:#334155;--success:#10b981;--danger:#ef4444;--board-light:#e2e8f0;--board-dark:#475569}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg-dark);color:var(--text-main);line-height:1.6;scroll-behavior:smooth}
+a{color:inherit;text-decoration:none}
+.container{max-width:1140px;margin:0 auto;padding:0 20px}
+header{background:rgba(15,23,42,.92);backdrop-filter:blur(10px);position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border)}
+.nav{display:flex;justify-content:space-between;align-items:center;height:70px}
+.logo{font-size:1.4rem;font-weight:800;display:flex;align-items:center;gap:10px;color:var(--accent)}
+.nav-links{display:flex;gap:24px;align-items:center}
+.nav-links a:hover{color:var(--accent)}
+.btn{background:var(--accent);color:#0f172a;padding:10px 20px;border-radius:8px;font-weight:700;border:none;cursor:pointer;transition:.2s;display:inline-block;font-size:.95rem}
+.btn:hover{background:var(--accent-hover);transform:translateY(-1px)}
+.btn-outline{background:transparent;border:1px solid var(--border);color:var(--text-main)}
+.btn-outline:hover{border-color:var(--accent);background:rgba(245,158,11,.1);color:var(--accent)}
+.hero{padding:70px 0;text-align:center;background:radial-gradient(circle at top,#1e293b 0%,#0f172a 75%);border-bottom:1px solid var(--border)}
+.hero h1{font-size:3rem;margin-bottom:16px;line-height:1.2}
+.hero p{color:var(--text-muted);font-size:1.15rem;max-width:650px;margin:0 auto 30px}
+.countdown-box{display:inline-flex;flex-direction:column;align-items:center;background:rgba(30,41,59,.8);border:1px solid var(--border);padding:16px 28px;border-radius:14px;margin-bottom:30px}
+.countdown-label{font-size:.85rem;color:var(--accent);text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-bottom:10px}
+.timer{display:flex;gap:16px}
+.timer-unit{background:var(--bg-dark);padding:8px 14px;border-radius:8px;min-width:64px;border:1px solid var(--border)}
+.timer-unit span{display:block;font-size:1.5rem;font-weight:800}
+.timer-unit small{font-size:.75rem;color:var(--text-muted)}
+section{padding:70px 0;border-bottom:1px solid rgba(51,65,85,.4)}
+.section-title{font-size:2rem;margin-bottom:10px}
+.section-subtitle{color:var(--text-muted);margin-bottom:32px}
+.filters{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.filter-btn{background:var(--bg-card);color:var(--text-main);border:1px solid var(--border);padding:8px 16px;border-radius:20px;cursor:pointer;font-size:.9rem;transition:.2s}
+.filter-btn.active,.filter-btn:hover{background:var(--accent);color:#0f172a;border-color:var(--accent);font-weight:600}
+.schedule-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:24px;transition:.2s}
+.card:hover{border-color:var(--accent)}
+.badge{display:inline-block;padding:4px 10px;border-radius:6px;font-size:.8rem;font-weight:600;margin-bottom:12px;background:rgba(245,158,11,.15);color:var(--accent)}
+.card h3{font-size:1.25rem;margin-bottom:8px}
+.card-meta{color:var(--text-muted);font-size:.95rem;margin-bottom:16px}
+.card-meta div{margin-bottom:4px}
+.tournaments-list{display:flex;flex-direction:column;gap:16px}
+.tournament-item{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.t-date{background:var(--bg-dark);border:1px solid var(--border);padding:12px 18px;border-radius:10px;text-align:center;min-width:120px}
+.t-date strong{display:block;font-size:1.3rem;color:var(--accent)}
+.t-info{flex:1;min-width:250px}
+.t-info h3{margin-bottom:6px}
+.t-tags{display:flex;gap:14px;color:var(--text-muted);font-size:.9rem;flex-wrap:wrap;margin-bottom:10px}
+.slots-bar{max-width:260px;background:var(--bg-dark);height:8px;border-radius:4px;overflow:hidden;margin-top:6px}
+.slots-fill{height:100%;background:var(--success);transition:width .4s}
+.slots-text{font-size:.8rem;color:var(--text-muted)}
+.puzzle-wrapper{display:grid;grid-template-columns:auto 1fr;gap:40px;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:32px;align-items:center}
+.chess-board{display:grid;grid-template-columns:repeat(8,46px);grid-template-rows:repeat(8,46px);border:4px solid #334155;border-radius:6px;user-select:none}
+.square{width:46px;height:46px;display:flex;align-items:center;justify-content:center;font-size:32px;cursor:pointer}
+.square.light{background:var(--board-light)}
+.square.dark{background:var(--board-dark)}
+.square.selected{background:#fde047!important}
+.square.hint{box-shadow:inset 0 0 0 4px var(--accent)}
+.piece-white{color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.85)}
+.piece-black{color:#0f172a;text-shadow:0 1px 1px rgba(255,255,255,.4)}
+.puzzle-status{margin:16px 0;padding:12px 16px;border-radius:8px;background:var(--bg-dark);border:1px solid var(--border);font-weight:600}
+.rating-table-wrap{overflow-x:auto;background:var(--bg-card);border:1px solid var(--border);border-radius:12px}
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:14px 20px;border-bottom:1px solid var(--border)}
+th{color:var(--text-muted);font-size:.85rem;text-transform:uppercase;background:rgba(15,23,42,.4)}
+tr:last-child td{border-bottom:none}
+.rank-1{color:#fbbf24;font-weight:800}
+.rank-2{color:#cbd5e1;font-weight:800}
+.rank-3{color:#d97706;font-weight:800}
+.delta-up{color:var(--success);font-size:.85rem;font-weight:600}
+.signup-box{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:40px;max-width:600px;margin:0 auto}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;margin-bottom:6px;font-weight:500;color:var(--text-muted)}
+.form-group input,.form-group select{width:100%;padding:12px;border-radius:8px;border:1px solid var(--border);background:var(--bg-dark);color:var(--text-main);font-size:1rem}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:var(--accent)}
+.success-msg{display:none;background:rgba(16,185,129,.15);border:1px solid var(--success);color:var(--success);padding:14px;border-radius:8px;margin-top:16px;text-align:center;font-weight:600}
+footer{padding:40px 0;text-align:center;color:var(--text-muted);font-size:.9rem}
+@media(max-width:820px){.puzzle-wrapper{grid-template-columns:1fr;justify-items:center;text-align:center}.hero h1{font-size:2.2rem}.nav-links{display:none}}
+@media(max-width:440px){.chess-board{grid-template-columns:repeat(8,38px);grid-template-rows:repeat(8,38px)}.square{width:38px;height:38px;font-size:26px}}
+</style>
+</head>
+<body>
+<header><div class="container nav"><a href="#" class="logo">♞ Белая Ладья</a><nav class="nav-links"><a href="#trainings">Тренировки</a><a href="#tournaments">Турниры</a><a href="#puzzle">Задача дня</a><a href="#rating">Рейтинг</a><a href="#signup" class="btn">Записаться</a></nav></div></header>
+<section class="hero"><div class="container"><h1>Шахматный клуб «Белая Ладья»</h1><p>Обучение с нуля, подготовка к разрядам и еженедельные турниры с обсчётом рейтинга ФШР для детей и взрослых.</p><div class="countdown-box"><div class="countdown-label">⏳ До Зимнего Кубка по блицу (20 декабря)</div><div class="timer" id="countdown"><div class="timer-unit"><span id="t-days">00</span><small>дней</small></div><div class="timer-unit"><span id="t-hours">00</span><small>часов</small></div><div class="timer-unit"><span id="t-mins">00</span><small>минут</small></div><div class="timer-unit"><span id="t-secs">00</span><small>секунд</small></div></div></div><br><a href="#signup" class="btn">Записаться на пробное занятие</a></div></section>
+<section id="trainings"><div class="container"><h2 class="section-title">Расписание тренировок</h2><p class="section-subtitle">Выберите подходящую группу по уровню подготовки и возрасту</p><div class="filters" id="level-filters"><button class="filter-btn active" data-filter="all">Все группы</button><button class="filter-btn" data-filter="beginner">Новички (с нуля)</button><button class="filter-btn" data-filter="middle">Разрядники (3–2 разряд)</button><button class="filter-btn" data-filter="pro">Старшая группа (1 разряд и КМС)</button></div><div class="schedule-grid">
+<div class="card" data-level="beginner"><span class="badge">Новички</span><h3>Первые шаги в шахматах</h3><div class="card-meta"><div>📅 <strong>Пн, Ср:</strong> 16:00 – 17:30</div><div>👤 <strong>Тренер:</strong> Смирнов А.В. (КМС)</div><div>👥 <strong>Возраст:</strong> 6–10 лет</div></div><button class="btn" onclick="selectGroup('Группа: Первые шаги (Пн, Ср 16:00)')">Выбрать группу</button></div>
+<div class="card" data-level="middle"><span class="badge">3–2 разряд</span><h3>Тактика и эндшпиль</h3><div class="card-meta"><div>📅 <strong>Вт, Чт:</strong> 17:30 – 19:00</div><div>👤 <strong>Тренер:</strong> Ковалёва Е.Н. (МФ)</div><div>👥 <strong>Возраст:</strong> 9–15 лет</div></div><button class="btn" onclick="selectGroup('Группа: Тактика и эндшпиль (Вт, Чт 17:30)')">Выбрать группу</button></div>
+<div class="card" data-level="pro"><span class="badge">1 разряд и КМС</span><h3>Дебютная лаборатория</h3><div class="card-meta"><div>📅 <strong>Пн, Пт:</strong> 18:30 – 20:30</div><div>👤 <strong>Тренер:</strong> Громов Д.И. (ММ)</div><div>👥 <strong>Возраст:</strong> Без ограничений</div></div><button class="btn" onclick="selectGroup('Группа: Дебютная лаборатория (Пн, Пт 18:30)')">Выбрать группу</button></div>
+<div class="card" data-level="beginner"><span class="badge">Новички</span><h3>Взрослая вечерняя группа</h3><div class="card-meta"><div>📅 <strong>Ср:</strong> 19:30 – 21:00 | <strong>Сб:</strong> 12:00 – 13:30</div><div>👤 <strong>Тренер:</strong> Смирнов А.В. (КМС)</div><div>👥 <strong>Возраст:</strong> от 16 лет</div></div><button class="btn" onclick="selectGroup('Группа: Взрослая вечерняя группа')">Выбрать группу</button></div>
+</div></div></section>
+<section id="tournaments" style="background:#0b1120"><div class="container"><h2 class="section-title">Ближайшие турниры</h2><p class="section-subtitle">Открытая регистрация на декабрь 2026 и январь 2027</p><div class="tournaments-list">
+<div class="tournament-item" data-tournament="Турнир: Зимний Кубок по блицу (20 дек)"><div class="t-date"><strong>20 ДЕК</strong><span>2026 | 12:00</span></div><div class="t-info"><h3>Зимний Кубок по блицу</h3><div class="t-tags"><span>⏱ Контроль: 3+2</span><span>🔄 11 туров (швейцарка)</span><span>💰 Взнос: 600 ₽</span></div><div class="slots-text">Занято мест: <strong class="taken">24</strong> из <span class="total">32</span></div><div class="slots-bar"><div class="slots-fill" style="width:75%"></div></div></div><button class="btn" onclick="selectGroup('Турнир: Зимний Кубок по блицу (20 дек)')">Участвовать</button></div>
+<div class="tournament-item" data-tournament="Турнир: Новогодний рапид (27 дек)"><div class="t-date"><strong>27 ДЕК</strong><span>2026 | 11:00</span></div><div class="t-info"><h3>Новогодний семейный рапид</h3><div class="t-tags"><span>⏱ Контроль: 10+5</span><span>🔄 7 туров</span><span>💰 Взнос: 800 ₽</span></div><div class="slots-text">Занято мест: <strong class="taken">18</strong> из <span class="total">40</span></div><div class="slots-bar"><div class="slots-fill" style="width:45%"></div></div></div><button class="btn" onclick="selectGroup('Турнир: Новогодний рапид (27 дек)')">Участвовать</button></div>
+<div class="tournament-item" data-tournament="Турнир: Рождественский турнир (5 янв)"><div class="t-date"><strong>05 ЯНВ</strong><span>2027 | 11:00</span></div><div class="t-info"><h3>Рождественский открытый турнир</h3><div class="t-tags"><span>⏱ Контроль: 15+10</span><span>🏆 Обсчёт рейтинга ФШР</span><span>💰 Взнос: 1000 ₽</span></div><div class="slots-text">Занято мест: <strong class="taken">11</strong> из <span class="total">36</span></div><div class="slots-bar"><div class="slots-fill" style="width:30%"></div></div></div><button class="btn" onclick="selectGroup('Турнир: Рождественский турнир (5 янв)')">Участвовать</button></div>
+</div></div></section>
+<section id="puzzle"><div class="container"><h2 class="section-title">Интерактивная задача дня</h2><p class="section-subtitle">Проверьте свою тактическую зоркость прямо сейчас</p><div class="puzzle-wrapper"><div class="chess-board" id="chess-board"></div><div><span class="badge">Ход белых • Мат в 1 ход</span><h3>Найдите решающий удар!</h3><p style="color:var(--text-muted);margin-top:8px">Кликните по белой фигуре, которой хотите пойти, а затем нажмите на целевую клетку.</p><div class="puzzle-status" id="puzzle-status">Ожидание вашего хода...</div><div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn btn-outline" onclick="showHint()">💡 Подсказка</button><button class="btn btn-outline" onclick="resetPuzzle()">🔄 Сбросить доску</button></div></div></div></div></section>
+<section id="rating" style="background:#0b1120"><div class="container"><h2 class="section-title">Топ игроков клуба</h2><p class="section-subtitle">Внутренний рейтинг по итогам декабрьских турниров</p><div class="rating-table-wrap"><table><thead><tr><th>Место</th><th>Игрок</th><th>Разряд / Звание</th><th>Рейтинг клуба</th><th>Динамика</th></tr></thead><tbody>
+<tr><td class="rank-1">#1</td><td>Волков Артём</td><td>КМС</td><td><strong>2145</strong></td><td class="delta-up">▲ +18</td></tr>
+<tr><td class="rank-2">#2</td><td>Соколова Мария</td><td>1 разряд</td><td><strong>1980</strong></td><td class="delta-up">▲ +24</td></tr>
+<tr><td class="rank-3">#3</td><td>Лебедев Кирилл</td><td>1 разряд</td><td><strong>1912</strong></td><td class="delta-up">▲ +9</td></tr>
+<tr><td>#4</td><td>Морозов Денис</td><td>2 разряд</td><td><strong>1765</strong></td><td class="delta-up">▲ +31</td></tr>
+<tr><td>#5</td><td>Новикова Алиса</td><td>2 разряд</td><td><strong>1690</strong></td><td class="delta-up">▲ +14</td></tr>
+</tbody></table></div></div></section>
+<section id="signup"><div class="container"><div class="signup-box"><h2 class="section-title" style="text-align:center">Запись в клуб или на турнир</h2><p class="section-subtitle" style="text-align:center">Оставьте заявку, и администратор свяжется с вами для подтверждения места</p><form id="club-form"><div class="form-group"><label for="name">Имя и фамилия участника</label><input type="text" id="name" placeholder="Например: Алексей Иванов" required></div><div class="form-group"><label for="phone">Телефон или Telegram для связи</label><input type="text" id="phone" placeholder="+7 (999) 000-00-00 или @username" required></div><div class="form-group"><label for="target">Куда хотите записаться?</label><select id="target"><option value="Пробное занятие">Бесплатное пробное занятие</option><option value="Группа: Первые шаги (Пн, Ср 16:00)">Группа: Первые шаги (Пн, Ср 16:00)</option><option value="Группа: Тактика и эндшпиль (Вт, Чт 17:30)">Группа: Тактика и эндшпиль (Вт, Чт 17:30)</option><option value="Группа: Дебютная лаборатория (Пн, Пт 18:30)">Группа: Дебютная лаборатория (Пн, Пт 18:30)</option><option value="Группа: Взрослая вечерняя группа">Группа: Взрослая вечерняя группа</option><option value="Турнир: Зимний Кубок по блицу (20 дек)">Турнир: Зимний Кубок по блицу (20 дек)</option><option value="Турнир: Новогодний рапид (27 дек)">Турнир: Новогодний рапид (27 дек)</option><option value="Турнир: Рождественский турнир (5 янв)">Турнир: Рождественский турнир (5 янв)</option></select></div><button type="submit" class="btn" style="width:100%;font-size:1.05rem">Отправить заявку</button><div class="success-msg" id="success-msg">✅ Заявка принята! Место забронировано, мы напишем вам в ближайшее время.</div></form></div></div></section>
+<footer><div class="container"><p>© 2026 Шахматный клуб «Белая Ладья». Все права защищены.</p><p style="margin-top:8px">Адрес клуба: ул. Шахматная, д. 64 | Ежедневно с 10:00 до 21:00</p></div></footer>
+<script>
+const targetDate=new Date('2026-12-20T12:00:00').getTime();
+function updateTimer(){const d=targetDate-Date.now();if(d<=0){document.getElementById('countdown').innerHTML='<strong>Турнир уже идёт!</strong>';return}document.getElementById('t-days').textContent=String(Math.floor(d/864e5)).padStart(2,'0');document.getElementById('t-hours').textContent=String(Math.floor((d%864e5)/36e5)).padStart(2,'0');document.getElementById('t-mins').textContent=String(Math.floor((d%36e5)/6e4)).padStart(2,'0');document.getElementById('t-secs').textContent=String(Math.floor((d%6e4)/1e3)).padStart(2,'0')}
+setInterval(updateTimer,1000);updateTimer();
+const filterBtns=document.querySelectorAll('.filter-btn'),cards=document.querySelectorAll('.schedule-grid .card');
+filterBtns.forEach(b=>b.addEventListener('click',()=>{filterBtns.forEach(x=>x.classList.remove('active'));b.classList.add('active');const f=b.dataset.filter;cards.forEach(c=>c.style.display=(f==='all'||c.dataset.level===f)?'block':'none')}));
+function selectGroup(v){document.getElementById('target').value=v;document.getElementById('signup').scrollIntoView({behavior:'smooth'})}
+document.getElementById('club-form').addEventListener('submit',function(e){e.preventDefault();const c=document.querySelector(`.tournament-item[data-tournament="${document.getElementById('target').value}"]`);if(c){const t=c.querySelector('.taken'),tot=+c.querySelector('.total').textContent;let n=+t.textContent;if(n<tot){n++;t.textContent=n;c.querySelector('.slots-fill').style.width=Math.round(n/tot*100)+'%'}}const m=document.getElementById('success-msg');m.style.display='block';this.reset();setTimeout(()=>m.style.display='none',5000)});
+const initPos={'0-6':{type:'♚',color:'black'},'1-5':{type:'♟',color:'black'},'1-6':{type:'♟',color:'black'},'1-7':{type:'♟',color:'black'},'7-3':{type:'♖',color:'white'},'7-6':{type:'♔',color:'white'}};
+let boardState=JSON.parse(JSON.stringify(initPos)),sel=null,solved=false;
+function renderBoard(){const b=document.getElementById('chess-board');b.innerHTML='';for(let r=0;r<8;r++)for(let c=0;c<8;c++){const k=`${r}-${c}`,sq=document.createElement('div');sq.className='square '+((r+c)%2===0?'light':'dark')+(sel===k?' selected':'');sq.dataset.cell=k;if(boardState[k]){sq.textContent=boardState[k].type;sq.classList.add(boardState[k].color==='white'?'piece-white':'piece-black')}sq.addEventListener('click',()=>clickSq(r,c));b.appendChild(sq)}}
+function clickSq(r,c){if(solved)return;const k=`${r}-${c}`,st=document.getElementById('puzzle-status');if(!sel){if(boardState[k]&&boardState[k].color==='white'){sel=k;st.textContent='Фигура выбрана. Нажмите на клетку, куда хотите пойти.';st.style.color='var(--text-main)';renderBoard()}return}if(sel===k){sel=null;st.textContent='Выбор отменён. Сделайте ход.';renderBoard();return}if(boardState[k]&&boardState[k].color==='white'){sel=k;renderBoard();return}if(sel==='7-3'&&k==='0-3'){boardState['0-3']=boardState['7-3'];delete boardState['7-3'];sel=null;solved=true;st.textContent='🎉 Браво! Лd8# — линейный мат по 8-й горизонтали!';st.style.color='var(--success)';renderBoard()}else{sel=null;st.textContent='❌ Неточный ход — чёрный король ускользает. Попробуйте ещё раз!';st.style.color='var(--danger)';renderBoard()}}
+function showHint(){if(solved)return;const st=document.getElementById('puzzle-status');st.textContent='💡 Подсказка: Обратите внимание на слабость 8-й горизонтали у чёрных.';st.style.color='var(--accent)';const sq=document.querySelector('[data-cell="7-3"]');if(sq)sq.classList.add('hint')}
+function resetPuzzle(){boardState=JSON.parse(JSON.stringify(initPos));sel=null;solved=false;const st=document.getElementById('puzzle-status');st.textContent='Ожидание вашего хода...';st.style.color='var(--text-main)';renderBoard()}
+renderBoard();
+</script>
+</body>
+</html>
